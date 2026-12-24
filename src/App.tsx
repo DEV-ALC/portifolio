@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { lightTheme, darkTheme } from "./theme";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import SobreSection from "./components/SobreSection";
@@ -7,39 +6,32 @@ import ProjetosSection from "./components/ProjetosSection";
 import ContatoSection from "./components/ContatoSection";
 
 function App() {
-  const [temaEscuro, setTemaEscuro] = useState(true);
+  const [temaEscuro, setTemaEscuro] = useState(() => {
+    const salvo = localStorage.getItem("tema");
+    return salvo ? salvo === "escuro" : true;
+  });
 
-  // Sincroniza com localStorage após o mount
   useEffect(() => {
-    const temaSalvo = localStorage.getItem("tema");
-    if (temaSalvo) {
-      setTemaEscuro(temaSalvo === "escuro");
-    }
-  }, []);
-
-  const alternarTema = () => {
-    const novoTema = !temaEscuro;
-    setTemaEscuro(novoTema);
-    localStorage.setItem("tema", novoTema ? "escuro" : "claro");
-  };
-
-  const theme = temaEscuro ? darkTheme : lightTheme;
+    document.documentElement.dataset.theme = temaEscuro ? "dark" : "light";
+    localStorage.setItem("tema", temaEscuro ? "escuro" : "claro");
+  }, [temaEscuro]);
 
   return (
-    <div className={`${theme.background} ${theme.text} min-h-screen`}>
+    <div className="site-shell">
       <Header
-        tema={theme}
         temaEscuro={temaEscuro}
-        alternarTema={alternarTema}
+        alternarTema={() => setTemaEscuro((v) => !v)}
       />
       <main>
-        <HeroSection tema={theme} />
-        <SobreSection tema={theme} />
-        <ProjetosSection tema={theme} />
-        <ContatoSection tema={theme} />
+        <HeroSection />
+        <SobreSection />
+        <ProjetosSection />
+        <ContatoSection />
       </main>
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} Alcemir Henrique</span>
+      </footer>
     </div>
   );
 }
-
 export default App;

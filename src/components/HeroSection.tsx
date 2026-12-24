@@ -1,32 +1,50 @@
-import { useEffect, useState } from "react";
-import type { ThemeProps } from "../theme";
-import imgLocal from "../assets/img.jpg";
-
-interface HeroProps {
-  tema: ThemeProps;
-}
-export default function HeroSection({ tema }: HeroProps) {
-  const [fade, setFade] = useState(false);
-
-  useEffect(() => {
-    setTimeout(() => setFade(true), 100);
-  }, []);
-
+import { FaArrowDown, FaGithub } from "react-icons/fa";
+export default function HeroSection() {
   return (
-    <section
-      className={`h-[70vh] flex flex-col items-center justify-center text-center px-4 transition-opacity duration-700 ${
-        fade ? "opacity-100" : "opacity-0"
-      } bg-gradient-to-b ${tema.gradient}`}
-    >
-      <img
-        src={imgLocal}
-        className="w-48 h-48 rounded-full shadow-lg border-4 border-white"
-        alt="foto de perfil"
-      />
-      <h1 className="text-5xl font-bold mt-6">Alcemir Henrique</h1>
- <p className="text-lg mt-4 max-w-2xl">
-  Desenvolvedor Fullstack com foco em TypeScript, C# e construção de sistemas robustos.
-</p>
+    <section id="inicio" className="hero page-width">
+      <div className="hero-copy">
+        <div className="eyebrow">
+          <span className="status-dot" /> Desenvolvedor Web
+        </div>
+        <h1>
+          Evoluindo sistemas corporativos e <em>legados.</em>
+        </h1>
+        <p className="hero-lead">
+          Sou <strong>Alcemir Henrique</strong>, desenvolvedor web. Atuo na
+          manutenção e modernização de sistemas corporativos e legados,
+          compreendendo as regras do negócio e os impactos das mudanças para
+          evoluir as aplicações sem comprometer as operações existentes.
+        </p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#projetos">
+            Explorar projetos <FaArrowDown />
+          </a>
+          <a
+            className="button button-quiet"
+            href="https://github.com/DEV-ALC"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FaGithub /> GitHub
+          </a>
+        </div>
+        <div className="hero-meta">
+          <span>Engenharia de Software · UFR · 6º semestre</span>
+        </div>
+      </div>
+      <div className="hero-visual">
+        <div className="portrait-frame">
+          <img src="/image.png" alt="Alcemir Henrique" />
+        </div>
+        <div className="portrait-note">
+          <span className="note-icon">✳</span>
+          <span>
+            Engenharia ponta a ponta<small>Do domínio ao deploy</small>
+          </span>
+        </div>
+        <div className="orbit orbit-one" />
+        <div className="orbit orbit-two" />
+      </div>
     </section>
   );
 }

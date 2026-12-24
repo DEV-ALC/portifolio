@@ -1,70 +1,49 @@
-import type { ThemeProps } from "../theme";
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
+import {
+  FaArrowUpRightFromSquare,
+  FaEnvelope,
+  FaGithub,
+  FaLinkedin,
+} from "react-icons/fa6";
 
-interface SectionProps {
-  tema: ThemeProps;
-}
-
-interface SocialButtonProps {
-  icon: React.ReactNode;
-  text: string;
-  url: string;
-  tema: ThemeProps;
-}
-
-const SocialButton: React.FC<SocialButtonProps> = ({
-  icon,
-  text,
-  url,
-  tema,
-}) => {
+export default function ContatoSection() {
   return (
-    <button
-      onClick={() => window.open(url, "_blank")}
-      className={`flex items-center gap-2 px-4 py-3 rounded-md  transition-transform transform hover:scale-105 ${tema.card}`}
-    >
-      <span className={`${tema.text} text-xl`}>{icon}</span>
-      <span className={`${tema.text} text-sm`}>{text}</span>
-    </button>
-  );
-};
-
-export default function ContatoSection({ tema }: SectionProps) {
-  return (
-    <section
-      id="contato"
-      className={`${tema.card} py-20 px-8 transition-colors`}
-    >
-      <h2 className={`text-3xl font-bold mb-8 text-center ${tema.text}`}>
-        Informações de Contato
-      </h2>
-
-      <p className={`max-w-3xl mx-auto text-center text-lg ${tema.text}`}>
-        Gostaria de trabalhar comigo ou saber mais sobre meus projetos?
-      </p>
-      <p className={`max-w-3xl mx-auto text-center text-lg ${tema.text}`}>
-        Envie uma mensagem!
-      </p>
-
-      <div className="mt-10 flex flex-wrap justify-center gap-6">
-        <SocialButton
-          icon={<FaEnvelope />}
-          text="henriquesantos1703m@gmail.com"
-          url="mailto:henriquesantos1703m@gmail.com"
-          tema={tema}
-        />
-        <SocialButton
-          icon={<FaLinkedin />}
-          text="LinkedIn"
-          url="https://linkedin.com/in/henrique-3967a418a"
-          tema={tema}
-        />
-        <SocialButton
-          icon={<FaGithub />}
-          text="github.com/DEV-ALC"
-          url="https://github.com/DEV-ALC"
-          tema={tema}
-        />
+    <section id="contato" className="contact-section page-width">
+      <div className="contact-card">
+        <span className="section-kicker">03 / CONTATO</span>
+        <div className="contact-layout">
+          <div>
+            <h2>
+              Tem uma ideia?
+              <br />
+              <em>Vamos conversar.</em>
+            </h2>
+            <p>
+              Estou aberto a oportunidades, parcerias e boas conversas sobre
+              tecnologia.
+            </p>
+          </div>
+          <a
+            className="button button-primary"
+            href="mailto:henriquesantos1703m@gmail.com"
+          >
+            Me mande um e-mail <FaArrowUpRightFromSquare />
+          </a>
+        </div>
+        <div className="social-links">
+          <a href="mailto:henriquesantos1703m@gmail.com">
+            <FaEnvelope /> henriquesantos1703m@gmail.com
+          </a>
+          <a
+            href="https://linkedin.com/in/henrique-3967a418a"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FaLinkedin /> LinkedIn <FaArrowUpRightFromSquare />
+          </a>
+          <a href="https://github.com/DEV-ALC" target="_blank" rel="noreferrer">
+            <FaGithub /> GitHub <FaArrowUpRightFromSquare />
+          </a>
+        </div>
       </div>
     </section>
   );
